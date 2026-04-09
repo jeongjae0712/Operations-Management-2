@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 여행 패스 만들기 - 이음</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen">
+    
+    <div class="bg-white p-10 rounded-3xl shadow-xl max-w-lg w-full border border-gray-100 relative">
+        <a href="index.html" class="absolute top-6 left-6 text-gray-400 hover:text-blue-600">
+            <i data-lucide="arrow-left" class="w-6 h-6"></i>
+        </a>
+        
+        <div class="text-center mb-8 mt-4">
+            <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="bot" class="w-8 h-8"></i>
+            </div>
+            <h1 class="text-2xl font-bold text-gray-900">AI 맞춤 여행 패스 설계</h1>
+            <p class="text-gray-500 text-sm mt-2">여행 취향과 목적지만 알려주시면<br/>최적의 로컬 투어 패스를 추천해 드립니다.</p>
+        </div>
+
+        <form id="pass-form" onsubmit="generatePass(event)" class="space-y-5">
+            <div>
+                <label class="block text-sm font-bold text-gray-700 mb-1">여행 희망 지역</label>
+                <input type="text" id="input-region" placeholder="예: 강릉, 제주도, 평창" class="w-full border border-gray-200 p-3 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none" required>
+            </div>
+            <div>
+                <label class="block text-sm font-bold text-gray-700 mb-1">동행자</label>
+                <select id="input-companion" class="w-full border border-gray-200 p-3 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none" required>
+                    <option>선택하세요</option>
+                    <option>나홀로</option>
+                    <option>친구와</option>
+                    <option>가족/부모님과</option>
+                    <option>연인과</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-bold text-gray-700 mb-1">여행 테마 (키워드)</label>
+                <input type="text" id="input-theme" placeholder="예: 맛집탐방, 힐링, 바다, 오션뷰" class="w-full border border-gray-200 p-3 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none" required>
+            </div>
+            
+            <button type="submit" class="w-full bg-blue-600 text-white font-bold py-4 rounded-xl hover:bg-blue-700 transition shadow-lg shadow-blue-200 mt-4 flex items-center justify-center">
+                <i data-lucide="sparkles" class="w-5 h-5 mr-2"></i> 패스 설계 시작하기
+            </button>
+        </form>
+        <div id="loading" class="hidden text-center py-12">
+            <div class="w-16 h-16 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin mx-auto mb-6"></div>
+            <h2 class="text-xl font-bold text-gray-900 mb-2">AI가 맞춤 일정을 설계 중입니다...</h2>
+            <p class="text-gray-500 text-sm">잠시만 기다려주세요.</p>
+        </div>
+
+        <div id="result" class="hidden">
+            <div class="text-center mb-6">
+                <h2 id="result-title" class="text-2xl font-bold text-gray-900">당신을 위한 완벽한 로컬 테마 투어</h2>
+                <p class="text-blue-600 font-bold mt-2">일정+교통+식당 패키지: 45,000원</p>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 flex items-start space-x-3">
+                    <span class="bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded">오전</span>
+                    <div>
+                        <h4 id="itinerary-am-title" class="font-bold text-gray-900">자연 힐링 로컬 투어</h4>
+                        <p class="text-sm text-gray-600">입장권 포함 (우선 입장 혜택)</p>
+                    </div>
+                </div>
+                <div class="bg-orange-50 p-4 rounded-xl border border-orange-100 flex items-start space-x-3">
+                    <span class="bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded">오후</span>
+                    <div>
+                        <h4 id="itinerary-pm-title" class="font-bold text-gray-900">숨은 로컬 맛집 점심 식사</h4>
+                        <p id="itinerary-pm-desc" class="text-sm text-gray-600">제휴 식당 10% 추가 할인 쿠폰 발급</p>
+                    </div>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 flex items-start space-x-3">
+                    <span class="bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded">저녁</span>
+                    <div>
+                        <h4 id="itinerary-eve-title" class="font-bold text-gray-900">야경 명소 핫플레이스 방문</h4>
+                        <p class="text-sm text-gray-600">무제한 대중교통 패스 적용 구간</p>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="location.href='roadmap.html'" class="w-full bg-blue-600 text-white font-bold py-4 rounded-xl hover:bg-blue-700 transition shadow-lg mt-8 flex justify-center items-center">
+                이음 패스 일정 구체화 하기
+            </button>
+            <button onclick="location.reload()" class="w-full mt-3 border-2 border-gray-200 text-gray-700 font-bold py-3 rounded-xl hover:bg-gray-50 transition">
+                다시 설계하기
+            </button>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        function generatePass(e) {
+            e.preventDefault();
+            const region = document.getElementById('input-region').value || '청주';
+            let companion = document.getElementById('input-companion').value || '선택안함';
+            if (companion === '선택하세요') companion = '나홀로';
+            const theme = document.getElementById('input-theme').value || '자유여행';
+
+            document.getElementById('pass-form').classList.add('hidden');
+            document.getElementById('loading').classList.remove('hidden');
+            
+            setTimeout(() => {
+                document.getElementById('loading').classList.add('hidden');
+                document.getElementById('result').classList.remove('hidden');
+                
+                document.getElementById('result-title').innerText = `${region}에서 ${companion} 함께하는 ${theme} 투어`;
+                
+                if (companion.includes('친구') && theme.includes('맛집')) {
+                    document.getElementById('itinerary-am-title').innerText = '현지인 추천 숨은 골목 방문';
+                    document.getElementById('itinerary-pm-title').innerText = `${region} 로컬 스트리트 푸드파이터 점심`;
+                    document.getElementById('itinerary-pm-desc').innerText = '미식가 인증 10% 쿠폰 발급';
+                    document.getElementById('itinerary-eve-title').innerText = 'SNS 핫플 전망 좋은 카페 투어';
+                } else {
+                    document.getElementById('itinerary-am-title').innerText = `${region} 맞춤형 오전 힐링 시간`;
+                    document.getElementById('itinerary-pm-title').innerText = `${theme} 맞춤 특선 런치코스`;
+                    document.getElementById('itinerary-pm-desc').innerText = '이음 패스 제휴 식당 10% 추가 할인';
+                    document.getElementById('itinerary-eve-title').innerText = `${region} 지역 특화 야경 명소 방문`;
+                }
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

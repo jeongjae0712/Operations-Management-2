@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>판매자/농가 등록 - 이음</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <div class="max-w-3xl mx-auto px-6 py-20">
+        <h1 class="text-3xl font-bold mb-8 text-center text-orange-600">입점 및 펀딩 파트너 등록</h1>
+        <div class="bg-white p-10 rounded-3xl shadow-sm border border-gray-100">
+            <p class="text-gray-600 mb-8 text-center">직거래 마켓에 상품을 등록하거나, 이음 크라우드 펀딩을 통해 특산물을 소개하고 싶으신 생산자/농가 분들을 초대합니다.</p>
+            
+            <form onsubmit="event.preventDefault(); alert('사전 등록이 완료되었습니다. 담당 MD가 연락드리겠습니다.'); location.href='index.html';" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-2">농장/점포명</label>
+                    <input type="text" class="w-full border border-gray-200 p-3 rounded-xl focus:ring-2 focus:ring-orange-500 outline-none" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-2">주요 판매 품목</label>
+                    <input type="text" placeholder="예: 딸기, 한우, 사과 등" class="w-full border border-gray-200 p-3 rounded-xl focus:ring-2 focus:ring-orange-500 outline-none" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-2">연락처</label>
+                    <input type="text" placeholder="010-0000-0000" class="w-full border border-gray-200 p-3 rounded-xl focus:ring-2 focus:ring-orange-500 outline-none" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-700 mb-2">희망 진출 분야</label>
+                    <select class="w-full border border-gray-200 p-3 rounded-xl focus:ring-2 focus:ring-orange-500 outline-none">
+                        <option>산지 직거래 입점</option>
+                        <option>공동구매 펀딩 오픈</option>
+                        <option>둘 다 희망</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-orange-500 text-white font-bold py-4 rounded-xl hover:bg-orange-600 transition shadow-md">입점 문의 남기기</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

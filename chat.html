@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1:1 메시지 - 이음 AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* 말풍선 등장 애니메이션 */
+        .message-fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 flex flex-col h-screen">
+
+    <header class="bg-white border-b border-gray-200 py-4 px-6 flex items-center shadow-sm z-10 sticky top-0">
+        <a href="javascript:history.back()" class="text-gray-500 hover:text-blue-600 mr-4">
+            <i data-lucide="arrow-left" class="w-6 h-6"></i>
+        </a>
+        <div class="flex items-center">
+            <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3 overflow-hidden">
+                <i data-lucide="bot" class="w-5 h-5 text-blue-600"></i>
+            </div>
+            <div>
+                <h2 class="font-bold text-gray-900 leading-tight">이음 AI 어시스턴트</h2>
+                <p class="text-xs text-green-500 font-bold flex items-center"><span
+                        class="w-2 h-2 bg-green-500 rounded-full mr-1 inline-block"></span> 온라인</p>
+            </div>
+        </div>
+    </header>
+
+    <div id="chat-box" class="flex-1 overflow-y-auto p-6 flex flex-col max-w-3xl mx-auto w-full">
+        <div class="text-center text-xs text-gray-400 my-4 font-bold">2026년 4월 9일</div>
+
+        <div class="bg-white p-4 rounded-2xl rounded-tl-none mr-auto max-w-[80%] shadow-sm border border-gray-100 mb-4">
+            <p class="text-sm font-medium text-gray-800">안녕하세요! 이음 AI 어시스턴트입니다. 여행지, 맛집 등 궁금한 점을 편하게 물어보세요!</p>
+        </div>
+    </div>
+
+    <div class="bg-white border-t border-gray-200 p-4 sticky bottom-0">
+        <form id="chat-form" class="max-w-3xl mx-auto flex space-x-2">
+            <button type="button" class="p-3 text-gray-400 hover:text-blue-500 bg-gray-100 rounded-xl transition">
+                <i data-lucide="plus" class="w-5 h-5"></i>
+            </button>
+            <input type="text" id="user-input" placeholder="메시지를 입력하세요..."
+                class="flex-1 border border-gray-200 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                required autocomplete="off">
+            <button type="submit" class="bg-blue-600 text-white p-3 rounded-xl hover:bg-blue-700 transition">
+                <i data-lucide="send" class="w-5 h-5"></i>
+            </button>
+        </form>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        const chatForm = document.getElementById('chat-form');
+        const chatBox = document.getElementById('chat-box');
+        const userInput = document.getElementById('user-input');
+
+        // 메시지를 화면에 렌더링하는 함수
+        function appendMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message-fade-in', 'p-4', 'rounded-2xl', 'max-w-[80%]', 'shadow-sm', 'mb-4');
+
+            if (sender === 'user') {
+                // 사용자 메시지 스타일 (우측 정렬, 파란색 배경)
+                messageDiv.classList.add('bg-blue-600', 'text-white', 'rounded-tr-none', 'ml-auto');
+                messageDiv.innerHTML = `<p class="text-sm">${text}</p>`;
+            } else {
+                // AI 메시지 스타일 (좌측 정렬, 흰색 배경)
+                messageDiv.classList.add('bg-white', 'border', 'border-gray-100', 'rounded-tl-none', 'mr-auto');
+                messageDiv.innerHTML = `<p class="text-sm font-medium text-gray-800 leading-relaxed">${text}</p>`;
+            }
+
+            chatBox.appendChild(messageDiv);
+
+            // 새 메시지가 추가되면 스크롤을 맨 아래로 이동
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        // 폼 전송 이벤트 핸들러
+        chatForm.addEventListener('submit', function (event) {
+            event.preventDefault(); // 페이지 새로고침 방지
+
+            const message = userInput.value.trim();
+            if (!message) return;
+
+            // 1. 사용자 메시지 화면에 추가
+            appendMessage(message, 'user');
+            userInput.value = ''; // 입력창 초기화
+
+            // 2. AI 응답 로직 (약간의 딜레이 추가로 자연스러움 연출)
+            setTimeout(() => {
+                let aiResponse = "어떤 말씀이신지 잘 이해하지 못했어요. 조용한 바다, 부모님 맛집, 전주 한옥마을, 청주 놀거리에 대해 물어보시면 답변해 드릴 수 있어요.";
+
+                // 요청하신 키워드에 따른 조건부 답변
+                if (message.includes("조용한 바다 여행지 추천")) {
+                    aiResponse = "소돌해변, 순포해변, 하평해변은 어떠신가요?";
+                }
+                else if (message.includes("부모님과 갈만한 맛집")) {
+                    aiResponse = `
+                        청주 주변 부모님과 갈만한 맛집 검색 결과입니다.<br><br>
+                        <a href="https://www.google.com/search?q=%EC%B2%AD%EC%A3%BC+%EB%B6%80%EB%AA%A8%EB%8B%98+%EB%A7%9B%EC%A7%91" target="_blank" class="text-blue-600 hover:text-blue-800 underline font-bold flex items-center mt-2">
+                            <i data-lucide="search" class="w-4 h-4 mr-1 inline"></i> 구글 검색 결과 보기
+                        </a>
+                        <a href="https://www.google.com/maps/search/%EC%B2%AD%EC%A3%BC+%EB%B6%80%EB%AA%A8%EB%8B%98+%EB%A7%9B%EC%A7%91" target="_blank" class="text-blue-600 hover:text-blue-800 underline font-bold flex items-center mt-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 mr-1 inline"></i> 구글 지도에서 보기
+                        </a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=%EC%B2%AD%EC%A3%BC+%EB%B6%80%EB%AA%A8%EB%8B%98+%EB%A7%9B%EC%A7%91" target="_blank" class="text-blue-600 hover:text-blue-800 underline font-bold flex items-center mt-2">
+                            <i data-lucide="map" class="w-4 h-4 mr-1 inline"></i> 구글 PLACE 바로가기
+                        </a>
+                    `;
+                }
+                else if (message.includes("전주 한옥마을 실시간 상황")) {
+                    aiResponse = "지금 전주 한옥마을 메인 거리는 매우 혼잡해요. 대신 차로 10분 거리인 '서학동 예술마을을 추천해 드려요. 조용한 갤러리 산책과 함께 현지 예술가들의 공방 체험도 즐길 수 있어 지역 예술인들에게 큰 힘이 됩니다";
+                }
+                else if (message.includes("청주 놀거리")) {
+                    aiResponse = "마침 4월에 청주 시티투어가 있어요! 이용요금 3,000원으로 청주 곳곳을 여행해봐요. 자세한 사항은 <a href='https://www.cheongju.go.kr/ktour/contents.do?key=20339' target='_blank' class='text-blue-600 hover:text-blue-800 underline break-all'>https://www.cheongju.go.kr/ktour/contents.do?key=20339</a> 를 확인해주세요.";
+                }
+
+                // AI 응답 화면에 추가
+                appendMessage(aiResponse, 'ai');
+
+                // 동적으로 추가된 아이콘 렌더링
+                lucide.createIcons();
+
+            }, 500); // 0.5초 뒤에 답변
+        });
+    </script>
+</body>
+
+</html>

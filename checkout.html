@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>안전 결제 - 이음</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen py-10">
+    
+    <div class="bg-white p-10 rounded-3xl shadow-xl max-w-xl w-full border border-gray-100 relative">
+        <a href="javascript:history.back()" class="absolute top-6 left-6 text-gray-400 hover:text-blue-600">
+            <i data-lucide="arrow-left" class="w-6 h-6"></i>
+        </a>
+        
+        <div class="text-center mb-8 mt-4 border-b border-gray-100 pb-6">
+            <h1 class="text-2xl font-bold text-gray-900 border-2 border-transparent inline-block">주문 / 결제</h1>
+        </div>
+
+        <div class="mb-8">
+            <h3 class="font-bold text-gray-700 mb-4 flex items-center"><i data-lucide="box" class="w-5 h-5 mr-2 text-blue-500"></i> 주문 상품</h3>
+            <div class="bg-gray-50 p-4 rounded-2xl flex justify-between items-center border border-gray-200">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-gray-200 rounded-lg overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1599389547050-6215865241b7?auto=format&fit=crop&q=80&w=100" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <p class="font-bold text-gray-900">선택한 상품 / 펀딩</p>
+                        <p class="text-xs text-gray-500">수량: 1개</p>
+                    </div>
+                </div>
+                <div class="font-bold">
+                    결제금액
+                </div>
+            </div>
+        </div>
+
+        <form onsubmit="event.preventDefault(); alert('결제가 완료되었습니다. 이음과 함께 지역 경제를 살려주셔서 감사합니다!'); location.href='index.html';" class="space-y-6">
+            
+            <div id="shipping-block">
+                <h3 class="font-bold text-gray-700 mb-4 flex items-center"><i data-lucide="truck" class="w-5 h-5 mr-2 text-orange-500"></i> 배송지 정보</h3>
+                <input type="text" id="ship-name" placeholder="받는 사람 이름" class="w-full border border-gray-200 p-3 rounded-xl mb-3 focus:ring-2 focus:ring-blue-500 outline-none" required>
+                <input type="text" id="ship-phone" placeholder="연락처 (010-0000-0000)" class="w-full border border-gray-200 p-3 rounded-xl mb-3 focus:ring-2 focus:ring-blue-500 outline-none" required>
+                <input type="text" id="ship-addr" placeholder="배송지 주소를 입력하세요" class="w-full border border-gray-200 p-3 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none" required>
+            </div>
+
+            <div>
+                <h3 class="font-bold text-gray-700 mb-4 flex items-center"><i data-lucide="credit-card" class="w-5 h-5 mr-2 text-green-500"></i> 결제 수단</h3>
+                <div class="grid grid-cols-2 gap-3">
+                    <label class="border border-blue-600 bg-blue-50 p-3 rounded-xl flex items-center cursor-pointer">
+                        <input type="radio" name="payment" class="mr-2" checked> 신용/체크카드
+                    </label>
+                    <label class="border border-gray-200 p-3 rounded-xl flex items-center cursor-pointer hover:bg-gray-50">
+                        <input type="radio" name="payment" class="mr-2"> 간편 결제 (페이)
+                    </label>
+                    <label class="border border-gray-200 p-3 rounded-xl flex items-center cursor-pointer hover:bg-gray-50">
+                        <input type="radio" name="payment" class="mr-2"> 무통장 입금
+                    </label>
+                </div>
+            </div>
+            
+            <button type="submit" class="w-full bg-blue-600 text-white font-black text-lg py-5 rounded-xl hover:bg-blue-700 transition shadow-lg shadow-blue-200 mt-6 flex items-center justify-center">
+                결제하기
+            </button>
+        </form>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('type') === 'pass') {
+            document.getElementById('shipping-block').style.display = 'none';
+            document.getElementById('ship-name').removeAttribute('required');
+            document.getElementById('ship-phone').removeAttribute('required');
+            document.getElementById('ship-addr').removeAttribute('required');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이음 (IEUM) - 지역과 여행을 잇다</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Tailwind Custom Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#2563EB',
+                            orange: '#F97316',
+                            green: '#22C55E'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white font-sans text-gray-900 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-5">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i data-lucide="train" class="w-8 h-8 text-blue-600"></i>
+                <span class="text-2xl font-bold tracking-tighter text-blue-900">이음 (IEUM)</span>
+            </div>
+            
+            <div class="hidden md:flex space-x-10">
+                <a href="#membership-section" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">여행 패스</a>
+                <a href="#market-section" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">특산물 직거래</a>
+                <a href="#funding-section" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">공동구매 펀딩</a>
+                <a href="#how-it-works" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">이용 방법</a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-gray-900">
+                <i data-lucide="menu" id="menu-icon"></i>
+                <i data-lucide="x" id="close-icon" class="hidden"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-white flex flex-col items-center justify-center space-y-8 text-xl font-bold md:hidden hidden">
+        <a href="#membership-section" class="mobile-link">여행 패스</a>
+        <a href="#market-section" class="mobile-link">특산물 직거래</a>
+        <a href="#funding-section" class="mobile-link">공동구매 펀딩</a>
+        <a href="#how-it-works" class="mobile-link">이용 방법</a>
+        <button class="bg-blue-600 text-white px-8 py-3 rounded-full mobile-link">시작하기</button>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="absolute top-0 right-0 -z-10 w-1/2 h-full bg-blue-50 rounded-bl-[100px]"></div>
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div class="inline-flex items-center space-x-2 bg-blue-100 text-blue-700 px-4 py-1.5 rounded-full text-sm font-bold">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>AI가 만드는 지역 상생 플랫폼</span>
+                </div>
+                <h1 class="text-5xl lg:text-7xl font-extrabold text-gray-900 leading-[1.1]">
+                    지역과 여행을 잇다, <br />
+                    <span class="text-blue-600">이음 (IEUM)</span>
+                </h1>
+                <p class="text-xl text-gray-600 leading-relaxed max-w-xl">
+                    단 하나의 특별한 AI 여행 패스, 믿을 수 있는 특산물 직거래, 그리고 마음을 모으는 공동구매 크라우드 펀딩까지. 
+                    가치 있는 경험이 지역의 활력이 됩니다.
+                </p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="ai-pass.html" class="bg-gray-900 text-white px-8 py-4 rounded-xl font-bold text-lg flex items-center justify-center hover:bg-black transition-all group">
+                        AI 여행 패스 만들기 <i data-lucide="chevron-right" class="ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                    <a href="funding-detail.html" class="inline-flex items-center justify-center border-2 border-gray-200 text-gray-700 px-8 py-4 rounded-xl font-bold text-lg hover:bg-gray-50 transition-all">
+                        진행중인 펀딩 보기
+                    </a>
+                </div>
+            </div>
+            
+            <div class="relative">
+                <!-- Dynamic AI Interface -->
+                <div class="bg-white rounded-3xl shadow-2xl p-6 border border-gray-100 relative z-10 w-full flex flex-col h-[450px]">
+                    <!-- Header -->
+                    <div class="flex items-center justify-between mb-4 pb-4 border-b border-gray-100">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center flex-shrink-0 relative">
+                                <i data-lucide="sparkles" class="text-white w-6 h-6"></i>
+                                <span class="absolute top-0 right-0 w-3 h-3 bg-green-400 border-2 border-white rounded-full"></span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">이음 AI 어시스턴트</h4>
+                                <p class="text-xs text-blue-600 font-bold flex items-center">
+                                    <i data-lucide="map-pin" class="w-3 h-3 mr-1 animate-bounce"></i> 
+                                    현재 위치(<span id="user-location">청주</span>) 기반 추천 모드
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Chat Container -->
+                    <div id="chat-box" class="flex-1 overflow-y-auto space-y-4 pr-2 scrollbar-hide flex flex-col">
+                        <div class="bg-blue-50 p-4 rounded-2xl rounded-tl-none mr-auto max-w-[90%] border border-blue-100 shadow-sm mt-2">
+                            <p class="text-sm font-medium text-blue-900 leading-relaxed" id="welcome-chat">
+                                안녕하세요! 🎒 현재 계신 <strong class="text-blue-700" id="chat-location">위치</strong> 기준으로 이번 주말 떠나기 좋은 맞춤형 코스를 추천해 드릴까요?<br/><br/>
+                                <span class="text-xs text-gray-500 font-normal">예: "조용한 바다 여행지 추천해줘", "부모님과 갈만한 맛집"</span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Input Area -->
+                    <div class="flex space-x-2 pt-4 border-t border-gray-100 mt-4 h-16 shrink-0">
+                        <input id="chat-input" type="text" placeholder="메시지를 입력하세요 (예: 강릉 바다)" class="flex-1 bg-gray-50 border border-gray-200 rounded-xl px-4 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all font-medium" onkeypress="handleEnter(event)" />
+                        <button id="chat-send-btn" class="bg-blue-600 text-white px-5 rounded-xl flex-shrink-0 hover:bg-blue-700 transition shadow-md flex items-center justify-center" onclick="sendMessage()"><i data-lucide="send" class="w-5 h-5"></i></button>
+                    </div>
+                </div>
+                <!-- Background Decoration -->
+                <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-blue-200/50 rounded-full blur-3xl -z-10"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Section: Recommended Local Places -->
+    <section class="py-16 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h3 class="text-2xl font-bold flex items-center">
+                        <i data-lucide="map-pin" class="w-6 h-6 text-blue-600 mr-2"></i>
+                        청주 주변 추천 로컬 핫플레이스
+                    </h3>
+                    <p class="text-gray-500 mt-1">현재 계신 위치 주변의 인기가 가장 많은 곳들이에요.</p>
+                </div>
+                <button class="text-sm font-bold text-gray-500 hover:text-blue-600">더보기</button>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Place 1 -->
+                <div class="bg-white border text-left border-gray-100 rounded-3xl overflow-hidden hover:shadow-xl transition-shadow group flex flex-col cursor-pointer">
+                    <div class="h-48 overflow-hidden bg-yellow-50 flex items-center justify-center text-6xl">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100%25' height='100%25' fill='%23fef3c7'/%3E%3Ctext x='50%25' y='50%25' font-size='40' text-anchor='middle' dy='.3em'%3E☕%3C/text%3E%3C/svg%3E" class="w-full h-full object-cover group-hover:scale-105 transition-transform" alt="Place 1">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold bg-orange-100 text-orange-700 px-2 py-1 rounded mb-3 inline-block">분위기 좋은 카페</span>
+                        <h4 class="text-lg font-bold text-gray-900 mb-1">수암골 로운 커피</h4>
+                        <p class="text-sm text-gray-500 mb-3">청주 야경이 한눈에 보이는 루프탑 카페</p>
+                        <div class="flex items-center text-xs font-bold text-blue-600">
+                            이음 패스 제시 시 15% 할인
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Place 2 -->
+                <div class="bg-white border text-left border-gray-100 rounded-3xl overflow-hidden hover:shadow-xl transition-shadow group flex flex-col cursor-pointer">
+                    <div class="h-48 overflow-hidden bg-red-50 flex items-center justify-center text-6xl">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100%25' height='100%25' fill='%23fee2e2'/%3E%3Ctext x='50%25' y='50%25' font-size='40' text-anchor='middle' dy='.3em'%3E🥩%3C/text%3E%3C/svg%3E" class="w-full h-full object-cover group-hover:scale-105 transition-transform" alt="Place 2">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold bg-blue-100 text-blue-700 px-2 py-1 rounded mb-3 inline-block">지역 명물 식당</span>
+                        <h4 class="text-lg font-bold text-gray-900 mb-1">서문시장 삼겹살거리</h4>
+                        <p class="text-sm text-gray-500 mb-3">간장 소스에 구워먹는 특별한 삼겹살</p>
+                        <div class="flex items-center text-xs font-bold text-blue-600">
+                            이음 멤버십 우선 예약 가능
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Place 3 -->
+                <div class="bg-white border text-left border-gray-100 rounded-3xl overflow-hidden hover:shadow-xl transition-shadow group flex flex-col cursor-pointer">
+                    <div class="h-48 overflow-hidden bg-green-50 flex items-center justify-center text-6xl">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100%25' height='100%25' fill='%23dcfce7'/%3E%3Ctext x='50%25' y='50%25' font-size='40' text-anchor='middle' dy='.3em'%3E⛰️%3C/text%3E%3C/svg%3E" class="w-full h-full object-cover group-hover:scale-105 transition-transform" alt="Place 3">
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs font-bold bg-green-100 text-green-700 px-2 py-1 rounded mb-3 inline-block">역사/자연관광</span>
+                        <h4 class="text-lg font-bold text-gray-900 mb-1">상당산성 둘레길</h4>
+                        <p class="text-sm text-gray-500 mb-3">가을 단풍과 산책하기 좋은 역사 명소</p>
+                        <div class="flex items-center text-xs font-bold text-blue-600">
+                            무료 관람 지역
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 02: Core Features -->
+    <section id="features" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <h2 class="text-sm font-bold text-blue-600 tracking-widest uppercase mb-4">Core Services</h2>
+                <h3 class="text-4xl font-bold mb-6">지역 발전을 위한 3대 핵심 서비스</h3>
+                <p class="text-lg text-gray-600">
+                    '이음'은 단순한 여행 정보 제공을 넘어, 여행객과 지역 상인을 직접 연결하여 
+                    상생할 수 있는 탄탄한 인프라를 구축합니다.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-10">
+                <div class="bg-white p-10 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition-all h-full flex flex-col">
+                    <div class="mb-6"><i data-lucide="ticket" class="w-10 h-10 text-blue-500"></i></div>
+                    <h4 class="text-xl font-bold mb-4">1. AI 맞춤 여행 패스 & 전용 코스</h4>
+                    <p class="text-gray-600 leading-relaxed flex-1">사용자 취향과 지역 상황을 실시간으로 분석해, 교통·숙박·체험을 한 번에 해결하는 맞춤형 패스와 전용 코스를 제공합니다.</p>
+                </div>
+                <div class="bg-white p-10 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition-all h-full flex flex-col">
+                    <div class="mb-6"><i data-lucide="store" class="w-10 h-10 text-orange-500"></i></div>
+                    <h4 class="text-xl font-bold mb-4">2. 특산물 판매자-구매자 직거래</h4>
+                    <p class="text-gray-600 leading-relaxed flex-1">복잡한 유통망을 걷어내고 지역 판매자와 여행객을 직접 잇습니다. 신선한 특산물을 합리적인 가격에 거래하며 지역 상권을 살립니다.</p>
+                </div>
+                <div class="bg-white p-10 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition-all h-full flex flex-col">
+                    <div class="mb-6"><i data-lucide="heart-handshake" class="w-10 h-10 text-green-500"></i></div>
+                    <h4 class="text-xl font-bold mb-4">3. 지역 특산물 공동구매 (펀딩)</h4>
+                    <p class="text-gray-600 leading-relaxed flex-1">지역 농가 및 소상공인과 함께하는 크라우드 펀딩. 목표 인원 달성 시 파격적인 혜택을 제공하여 가치 소비를 유도합니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Subscription Options -->
+    <section id="membership-section" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-sm font-bold text-blue-600 tracking-widest uppercase mb-4">Membership Subscription</h2>
+                <h3 class="text-4xl font-bold mb-6">스마트한 가치 소비, <br/><span class="text-blue-600">이음 프리미엄 패스</span>로 완성하세요</h3>
+                <p class="text-lg text-gray-600">
+                    로컬 경제를 살리는 당신을 위한 특별한 혜택 모음
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-10 max-w-5xl mx-auto">
+                <!-- Local Premium Pass -->
+                <div class="bg-gray-50 rounded-3xl p-10 border border-gray-100 hover:border-blue-300 transition-colors relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-blue-100 rounded-bl-full -z-0 opacity-50 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="relative z-10">
+                        <span class="bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-6 inline-block">Best Value</span>
+                        <h4 class="text-2xl font-bold mb-2">로컬 프리미엄 패스</h4>
+                        <p class="text-gray-500 mb-6">여행갈 땐 할인받고 스마트하게!</p>
+                        <ul class="space-y-4 mb-8 text-gray-700">
+                            <li class="flex items-center"><i data-lucide="check-circle" class="w-5 h-5 text-blue-500 mr-2"></i>지역 내 대중교통 무제한 이용</li>
+                            <li class="flex items-center"><i data-lucide="check-circle" class="w-5 h-5 text-blue-500 mr-2"></i>제휴 관광지 최대 50% 할인</li>
+                            <li class="flex items-center"><i data-lucide="check-circle" class="w-5 h-5 text-blue-500 mr-2"></i>로컬 식당/카페 10% 쿠폰팩 매월 제공</li>
+                        </ul>
+                        <button onclick="location.href='checkout.html?type=pass'" class="w-full bg-blue-600 text-white font-bold py-4 rounded-xl hover:bg-blue-700 transition">월 9,900원 구독하기</button>
+                    </div>
+                </div>
+
+                <!-- Membership Subscription -->
+                <div class="bg-white rounded-3xl p-10 border-2 border-orange-200 shadow-xl relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-orange-100 rounded-bl-full -z-0 opacity-50 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="absolute -top-4 -left-4 w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center -z-10 blur-xl"></div>
+                    <div class="relative z-10">
+                        <span class="bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full mb-6 inline-block">로컬 상생</span>
+                        <h4 class="text-2xl font-bold mb-2">이음 멤버십 구독</h4>
+                        <p class="text-gray-500 mb-6">집에서 편하게 로컬 특산물을 만나요</p>
+                        <ul class="space-y-4 mb-8 text-gray-700">
+                            <li class="flex items-center"><i data-lucide="check-circle" class="w-5 h-5 text-orange-500 mr-2"></i>제철 특산물 정기배송 (월 1회)</li>
+                            <li class="flex items-center"><i data-lucide="check-circle" class="w-5 h-5 text-orange-500 mr-2"></i>인기 여행지/숙소 우선 예약 권한</li>
+                            <li class="flex items-center"><i data-lucide="check-circle" class="w-5 h-5 text-orange-500 mr-2"></i>크라우드 펀딩 상시 5% 추가 할인</li>
+                        </ul>
+                        <button onclick="location.href='checkout.html?type=product'" class="w-full bg-orange-500 text-white font-bold py-4 rounded-xl hover:bg-orange-600 transition shadow-lg shadow-orange-200">월 29,900원 구독하기</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 03-1: Market Section -->
+    <section id="market-section" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <!-- Left Details -->
+                <div class="flex-1 space-y-8">
+                    <h3 class="text-4xl font-bold leading-tight">믿을 수 있는 현지 상인, <br/><span class="text-orange-600">특산물 직거래 마켓</span></h3>
+                    <p class="text-gray-600 text-lg">
+                        유통 마진을 없애 생산자에게는 정당한 수익을, 소비자에게는 신선한 제철 음식을 제공합니다.
+                        블록체인 기반 이력 추적으로 투명하고 믿을 수 있습니다.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="mt-1 bg-orange-100 p-2 rounded-xl text-orange-600 flex-shrink-0"><i data-lucide="store" class="w-6 h-6"></i></div>
+                            <div>
+                                <h5 class="font-bold text-lg">인증된 현지 판매자 직거래</h5>
+                                <p class="text-gray-500 mt-1">지역 조합에서 인증한 상인들과 직거래하며, 1:1 메시지로 상품 컨디션을 직접 문의할 수 있습니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Board -->
+                <div class="flex-1 w-full bg-white border border-gray-100 rounded-3xl p-8 relative shadow-lg overflow-y-auto max-h-[600px] scrollbar-hide space-y-4">
+                    <div class="flex justify-between items-center mb-6 sticky top-0 bg-white/90 backdrop-blur pb-2 z-20">
+                        <h4 class="text-xl font-bold text-gray-900">🍊 추천 산지 직송</h4>
+                        <a href="#" class="text-sm font-bold text-orange-600 hover:underline">더보기</a>
+                    </div>
+                    
+                    <!-- Item 1 -->
+                    <div onclick="location.href='market-detail.html'" class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:border-orange-300 transition-colors cursor-pointer group">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-bold bg-orange-100 text-orange-700 px-2 py-1 rounded">직거래 매장</span>
+                            <div class="flex items-center text-xs text-yellow-500 font-bold">
+                                <i data-lucide="sparkles" class="w-3 h-3 mr-1"></i> 평점 4.9
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-20 h-20 bg-blue-50 rounded-xl overflow-hidden flex-shrink-0 flex items-center justify-center text-4xl">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100%25' height='100%25' fill='%23e0f2fe'/%3E%3Ctext x='50%25' y='50%25' font-size='40' text-anchor='middle' dy='.3em'%3E🦪%3C/text%3E%3C/svg%3E" alt="product mix" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-lg mb-1">통영 당일 조업 생굴 1kg</h5>
+                                <p class="text-sm text-gray-500 mb-2">통영바다수산 • 산지직송</p>
+                                <div class="flex items-center text-sm">
+                                    <span class="font-black text-gray-900 text-lg">15,900원</span>
+                                    <span class="text-gray-400 line-through ml-2">20,000원</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div onclick="location.href='market-detail.html'" class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:border-orange-300 transition-colors cursor-pointer group">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-bold bg-orange-100 text-orange-700 px-2 py-1 rounded">직거래 매장</span>
+                            <div class="flex items-center text-xs text-yellow-500 font-bold">
+                                <i data-lucide="sparkles" class="w-3 h-3 mr-1"></i> 평점 4.8
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-20 h-20 bg-red-50 rounded-xl overflow-hidden flex-shrink-0 flex items-center justify-center text-4xl">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100%25' height='100%25' fill='%23ffe4e6'/%3E%3Ctext x='50%25' y='50%25' font-size='40' text-anchor='middle' dy='.3em'%3E🍓%3C/text%3E%3C/svg%3E" alt="Strawberry" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-lg mb-1">고령 햇 딸기 특품 500g</h5>
+                                <p class="text-sm text-gray-500 mb-2">달콤농장 • 새벽이슬</p>
+                                <div class="flex items-center text-sm">
+                                    <span class="font-black text-gray-900 text-lg">12,500원</span>
+                                    <span class="text-gray-400 line-through ml-2">15,000원</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div onclick="location.href='market-detail.html'" class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:border-orange-300 transition-colors cursor-pointer group">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-bold bg-orange-100 text-orange-700 px-2 py-1 rounded">명인 인증</span>
+                            <div class="flex items-center text-xs text-yellow-500 font-bold">
+                                <i data-lucide="sparkles" class="w-3 h-3 mr-1"></i> 평점 5.0
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-20 h-20 bg-pink-50 rounded-xl overflow-hidden flex-shrink-0 flex items-center justify-center text-4xl">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100%25' height='100%25' fill='%23fce7f3'/%3E%3Ctext x='50%25' y='50%25' font-size='40' text-anchor='middle' dy='.3em'%3E🍖%3C/text%3E%3C/svg%3E" alt="Beef" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                            </div>
+                            <div>
+                                <h5 class="font-bold text-lg mb-1">횡성 한우 1++ 구이용 세트</h5>
+                                <p class="text-sm text-gray-500 mb-2">태기산목장 • 명품선물</p>
+                                <div class="flex items-center text-sm">
+                                    <span class="font-black text-gray-900 text-lg">79,000원</span>
+                                    <span class="text-gray-400 line-through ml-2">99,000원</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 03-2: Funding Section -->
+    <section id="funding-section" class="py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col lg:flex-row-reverse items-center gap-16">
+                <!-- Right Details -->
+                <div class="flex-1 space-y-8">
+                    <h3 class="text-4xl font-bold leading-tight">가치 소비로 돕는 지역경제, <br/><span class="text-blue-600">공동구매 펀딩</span></h3>
+                    <p class="text-gray-600 text-lg">
+                        지역 농가의 안정적인 생산을 돕는 크라우드 펀딩입니다.
+                        목표 인원이 모이면 파격적인 혜택과 한정판 특산물이 내 손에 도착합니다.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="mt-1 bg-blue-100 p-2 rounded-xl text-blue-600 flex-shrink-0"><i data-lucide="heart-handshake" class="w-6 h-6"></i></div>
+                            <div>
+                                <h5 class="font-bold text-lg">실시간 마감 임박 공동구매</h5>
+                                <p class="text-gray-500 mt-1">사전 수요 기반으로 농가 리스크를 줄입니다. 달성률에 따라 추가 리워드도 획득할 수 있습니다.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Left Board -->
+                <div class="flex-1 w-full bg-gray-50 border border-gray-100 rounded-3xl p-8 relative shadow-lg overflow-y-auto max-h-[600px] scrollbar-hide space-y-4">
+                    <div class="flex justify-between items-center mb-6 sticky top-0 bg-gray-50/90 backdrop-blur pb-2 z-20">
+                        <h4 class="text-xl font-bold text-gray-900">🔥 주목받는 프로젝트</h4>
+                        <a href="funding-detail.html" class="text-sm font-bold text-blue-600 hover:underline">더보기</a>
+                    </div>
+                    
+                    <!-- Funding 1 -->
+                    <div onclick="location.href='funding-detail.html'" class="bg-white rounded-2xl p-5 shadow-sm relative z-10 border border-gray-100 hover:border-blue-300 transition-colors cursor-pointer group">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-xs font-bold bg-blue-100 text-blue-700 px-2 py-1 rounded">크라우드 펀딩</span>
+                            <span class="text-xs font-bold text-red-500 flex items-center"><i data-lucide="clock" class="w-3 h-3 mr-1"></i> 2일 남음</span>
+                        </div>
+                        <div class="h-40 rounded-xl overflow-hidden mb-4 bg-orange-50 flex items-center justify-center text-7xl">
+                             <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100%25' height='100%25' fill='%23ffedd5'/%3E%3Ctext x='50%25' y='50%25' font-size='40' text-anchor='middle' dy='.3em'%3E🥕%3C/text%3E%3C/svg%3E" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                        </div>
+                        <h5 class="font-bold text-lg mb-1">[평창] 눈 맞고 자란 고랭지 달콤 흙당근 1박스</h5>
+                        <p class="text-sm text-gray-500 mb-4">평창군 청년농부조합</p>
+                        <div class="w-full bg-gray-100 rounded-full h-2 mb-2 overflow-hidden">
+                            <div class="bg-blue-600 h-2 rounded-full" style="width: 45%"></div>
+                        </div>
+                        <div class="flex justify-between items-center text-sm font-bold">
+                            <span class="text-blue-600">45% 달성</span>
+                            <span class="text-gray-900">15,000원</span>
+                        </div>
+                    </div>
+
+                    <!-- Funding 2 -->
+                    <div onclick="location.href='funding-detail.html'" class="bg-white rounded-2xl p-5 shadow-sm relative z-10 border border-gray-100 hover:border-blue-300 transition-colors cursor-pointer group">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-xs font-bold bg-blue-100 text-blue-700 px-2 py-1 rounded">수확 전 선주문</span>
+                            <span class="text-xs font-bold text-red-500 flex items-center"><i data-lucide="clock" class="w-3 h-3 mr-1"></i> 5일 남음</span>
+                        </div>
+                        <div class="h-40 rounded-xl overflow-hidden mb-4 bg-orange-50 flex items-center justify-center text-7xl">
+                             <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100%25' height='100%25' fill='%23ffedd5'/%3E%3Ctext x='50%25' y='50%25' font-size='40' text-anchor='middle' dy='.3em'%3E🍊%3C/text%3E%3C/svg%3E" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                        </div>
+                        <h5 class="font-bold text-lg mb-1">[제주] 친환경 무농약 한라봉 직배송 프로젝트</h5>
+                        <p class="text-sm text-gray-500 mb-4">제주 서귀포 김철수 농부님</p>
+                        <div class="w-full bg-gray-100 rounded-full h-2 mb-2">
+                            <div class="bg-blue-600 h-2 rounded-full" style="width: 88%;"></div>
+                        </div>
+                        <div class="flex justify-between items-center text-sm font-bold">
+                            <span class="text-blue-600">88% 달성</span>
+                            <span>4,400,000원 모임</span>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 04: How it Works -->
+    <section id="how-it-works" class="py-24 bg-blue-900 text-white overflow-hidden relative">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10">
+            <div class="absolute top-10 left-10 w-96 h-96 border border-white rounded-full"></div>
+            <div class="absolute -bottom-20 -right-20 w-[600px] h-[600px] border-4 border-white rounded-full"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10 text-center">
+            <h3 class="text-4xl font-bold mb-16">이음 100% 활용 가이드</h3>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Step 1 -->
+                <div class="bg-white/10 backdrop-blur-lg border border-white/20 p-8 rounded-3xl flex flex-col items-center text-center hover:bg-white/20 transition-all">
+                    <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center font-black text-2xl mb-6 shadow-lg shadow-blue-500/30">1</div>
+                    <h4 class="text-xl font-bold mb-4">AI 여정 설계</h4>
+                    <p class="text-sm opacity-90 leading-relaxed text-gray-200">
+                        "강릉 바다가 보고 싶어" 한 마디면 대화형 AI가 취향에 딱 맞는 교통패스와 코스를 단숨에 설계해 드립니다.
+                    </p>
+                </div>
+                <!-- Step 2 -->
+                <div class="bg-white/10 backdrop-blur-lg border border-white/20 p-8 rounded-3xl flex flex-col items-center text-center hover:bg-white/20 transition-all">
+                    <div class="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center font-black text-2xl mb-6 shadow-lg shadow-orange-500/30">2</div>
+                    <h4 class="text-xl font-bold mb-4">지역의 맛 직거래</h4>
+                    <p class="text-sm opacity-90 leading-relaxed text-gray-200">
+                        여행 중 구경만 하던 로컬 특산물을 마진 없는 산지 직송가에 바로 구매하세요. 신선한 상태로 집까지 배송됩니다.
+                    </p>
+                </div>
+                <!-- Step 3 -->
+                <div class="bg-white/10 backdrop-blur-lg border border-white/20 p-8 rounded-3xl flex flex-col items-center text-center hover:bg-white/20 transition-all">
+                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center font-black text-2xl mb-6 shadow-lg shadow-green-500/30">3</div>
+                    <h4 class="text-xl font-bold mb-4">크라우드 펀딩 후원</h4>
+                    <p class="text-sm opacity-90 leading-relaxed text-gray-200">
+                        여행이 끝난 후에도 지역 농가를 돕는 펀딩에 지속적으로 참여하고, 파격적인 혜택과 선물을 받아보세요.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Delete old ad banner block, replace with empty space or just nothing -->
+    <!-- Footer -->
+    <footer class="bg-white py-16 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center space-y-8 md:space-y-0 text-center md:text-left">
+            <div class="space-y-4">
+                <div class="flex items-center justify-center md:justify-start space-x-2">
+                    <i data-lucide="train" class="w-6 h-6 text-blue-600"></i>
+                    <span class="text-xl font-bold tracking-tighter">이음 (IEUM)</span>
+                </div>
+                <p class="text-gray-400 text-sm">생산관리 1조 | 반타오 연수진 이정재 진형준</p>
+            </div>
+            
+            <div class="flex space-x-8 text-sm text-gray-500 font-medium">
+                <a href="policy.html" class="hover:text-blue-600">개인정보처리방침</a>
+                <a href="terms.html" class="hover:text-blue-600">이용약관</a>
+                <a href="proposal.html" class="hover:text-blue-600">사업 제안</a>
+                <a href="partner.html" class="hover:text-blue-600">판매자/농가 등록</a>
+            </div>
+            
+            <div class="text-sm text-gray-400">
+                © 2025 IEUM Project. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Ad Banner -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-end space-y-3">
+        <!-- Application Ad -->
+        <a href="ad-apply.html" class="bg-white border border-gray-200 p-4 rounded-2xl shadow-xl flex items-center space-x-3 hover:scale-105 transition-transform group cursor-pointer w-64">
+            <div class="bg-blue-100 p-2 rounded-xl text-blue-600 flex-shrink-0">
+                <i data-lucide="plus-circle" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <p class="text-xs text-blue-600 font-bold mb-0.5">로컬 사장님이라면?</p>
+                <p class="text-sm font-bold text-gray-900 leading-tight">배너 광고 입점 신청하기</p>
+            </div>
+        </a>
+
+        <!-- Display Ad (Example) -->
+        <div class="bg-white border border-orange-200 p-4 rounded-2xl shadow-xl flex items-center space-x-3 hover:scale-105 transition-transform cursor-pointer w-64 relative">
+            <span class="absolute -top-2 -right-2 bg-gray-900 text-white text-[10px] px-2 py-0.5 rounded-full font-bold">AD</span>
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&q=80&w=150" class="w-12 h-12 rounded-xl object-cover" alt="Cafe Ad">
+            <div>
+                <h5 class="font-bold text-gray-900 text-sm">청주 오송 힐링 카페</h5>
+                <p class="text-xs text-gray-500 mt-0.5">이음 패스 10% 추가할인</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
